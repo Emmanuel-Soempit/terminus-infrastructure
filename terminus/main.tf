@@ -1,7 +1,9 @@
 module "resource_group" {
-  source = "../modules/resource-group"
+  source              = "../modules/resource-group"
   resource_group_name = local.resource_group_name
-  location = local.location
+  location            = local.location
+  tags                = local.tags
+  environment         = var.environment
 }
 
 module "network" {
@@ -28,33 +30,32 @@ module "log_analytics" {
 }
 
 // PASS SERVICES - requiring private endpoints
-
 module "key_vault" {
   source = "../modules/key-vault"
 
-  vault_name         = local.vault_name
-  location           = local.location
+  vault_name          = local.vault_name
+  location            = local.location
   resource_group_name = module.resource_group.resource_group_name
-  tenant_id          = local.tenant_id
-  sku_name           = "premium"
-  tags               = local.tags
+  tenant_id           = local.tenant_id
+  sku_name            = "standard"
+  tags                = local.tags
 }
 
 module "storage" {
   source = "../modules/storage"
 
-  storage_account_name  = local.storage_account_name
-  location              = local.location
-  resource_group_name   = module.resource_group.resource_group_name
-  container_name        = "documents"
-  tags                  = local.tags
+  storage_account_name = local.storage_account_name
+  location             = local.location
+  resource_group_name  = module.resource_group.resource_group_name
+  container_name       = "documents"
+  tags                 = local.tags
 }
 
 module "container_registry" {
   source = "../modules/container-registry"
 
-  registry_name      = local.container_registry_name
-  location           = local.location
+  registry_name       = local.container_registry_name
+  location            = local.location
   resource_group_name = module.resource_group.resource_group_name
-  tags               = local.tags
+  tags                = local.tags
 }

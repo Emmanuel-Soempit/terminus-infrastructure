@@ -3,6 +3,7 @@ resource "azurerm_virtual_network" "main" {
   location            = var.location
   resource_group_name = var.resource_group_name
   address_space       = [var.address_space]
+  tags                = var.tags
 }
 
 resource "azurerm_subnet" "this" {
@@ -19,7 +20,7 @@ resource "azurerm_nat_gateway" "main" {
   location            = var.location
   resource_group_name = var.resource_group_name
   sku_name            = "Standard"
-  tags = var.tags
+  tags                = var.tags
 }
 
 resource "azurerm_public_ip" "nat" {
@@ -28,7 +29,8 @@ resource "azurerm_public_ip" "nat" {
   resource_group_name = var.resource_group_name
   allocation_method   = "Static"
   sku                 = "Standard"
-  zones               = ["1", "2", "3"]   # Standard SKU requires zones
+  zones               = ["1", "2", "3"] # Standard SKU requires zones
+  tags                = var.tags
 }
 
 resource "azurerm_nat_gateway_public_ip_association" "nat" {
@@ -37,7 +39,7 @@ resource "azurerm_nat_gateway_public_ip_association" "nat" {
 }
 
 resource "azurerm_subnet_nat_gateway_association" "nat" {
-  for_each      = { for k, v in var.subnets : k => v if v.nat_gateway == true }
+  for_each       = { for k, v in var.subnets : k => v if v.nat_gateway == true }
   subnet_id      = azurerm_subnet.this[each.key].id
   nat_gateway_id = azurerm_nat_gateway.main.id
 }

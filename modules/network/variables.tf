@@ -24,7 +24,7 @@ variable "tags" {
 
 variable "subnets" {
   type = map(object({
-    prefix = string
-    nat_gateway = optional(bool, false)   # true → gets a NAT gateway
+    prefix      = string
+    nat_gateway = optional(bool, false) # true → gets a NAT gateway
   }))
 }

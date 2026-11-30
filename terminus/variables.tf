@@ -45,7 +45,7 @@ variable "nat_gateway_name" {
 
 variable "subnets" {
   type = map(object({
-    prefix = string
+    prefix      = string
     nat_gateway = optional(bool, false)
   }))
 }
