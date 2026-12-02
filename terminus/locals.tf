@@ -17,7 +17,10 @@ locals {
 
   storage_account_name = "st${var.project_name}${var.environment}${var.location_short}"
 
-  container_registry_name = "cr${var.project_name}${var.environment}${replace(var.location_short, "-", "")}"
+  container_registry_name                          = "cr${var.project_name}${var.environment}${replace(var.location_short, "-", "")}"
+  container_registry_sku                           = var.container_registry_sku
+  container_registry_admin_enabled                 = var.container_registry_admin_enabled
+  container_registry_public_network_access_enabled = var.container_registry_public_network_access_enabled
 
   tags = {
     Environment = var.environment

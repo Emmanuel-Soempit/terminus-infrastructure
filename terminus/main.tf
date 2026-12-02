@@ -44,18 +44,22 @@ module "key_vault" {
 module "storage" {
   source = "../modules/storage"
 
-  storage_account_name = local.storage_account_name
-  location             = local.location
-  resource_group_name  = module.resource_group.resource_group_name
-  container_name       = "documents"
-  tags                 = local.tags
+  storage_account_name       = local.storage_account_name
+  location                   = local.location
+  resource_group_name        = module.resource_group.resource_group_name
+  container_name             = "documents"
+  tags                       = local.tags
+  log_analytics_workspace_id = module.log_analytics.workspace_id
 }
 
 module "container_registry" {
   source = "../modules/container-registry"
 
-  registry_name       = local.container_registry_name
-  location            = local.location
-  resource_group_name = module.resource_group.resource_group_name
-  tags                = local.tags
+  registry_name                 = local.container_registry_name
+  location                      = local.location
+  resource_group_name           = module.resource_group.resource_group_name
+  sku                           = local.container_registry_sku
+  admin_enabled                 = local.container_registry_admin_enabled
+  public_network_access_enabled = local.container_registry_public_network_access_enabled
+  tags                          = local.tags
 }

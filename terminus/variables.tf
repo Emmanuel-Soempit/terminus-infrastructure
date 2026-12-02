@@ -61,3 +61,15 @@ variable "log_analytics_retention_in_days" {
 variable "log_analytics_sku" {
   type = string
 }
+
+variable "container_registry_sku" {
+  type = string
+}
+
+variable "container_registry_admin_enabled" {
+  type = bool
+}
+
+variable "container_registry_public_network_access_enabled" {
+  type = bool
+}

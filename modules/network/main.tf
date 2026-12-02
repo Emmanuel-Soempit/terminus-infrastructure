@@ -7,6 +7,7 @@ resource "azurerm_virtual_network" "main" {
 }
 
 resource "azurerm_subnet" "this" {
+  # checkov:skip=CKV2_AZURE_31:NSGs intentionally not managed by this module
   for_each             = var.subnets
   name                 = each.key
   address_prefixes     = [each.value.prefix]

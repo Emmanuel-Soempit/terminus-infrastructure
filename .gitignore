@@ -4,3 +4,4 @@
 crash.log
 *.tfvars.json
 # note: dev.tfvars itself can be committed IF it has no secrets — yours doesn't
+modules/**/.terraform.lock.hcl

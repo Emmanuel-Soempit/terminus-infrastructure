@@ -2,8 +2,8 @@ owner            = "chigirlat"
 managed_by       = "terraform"
 location         = "southafricanorth"
 location_short   = "sfn"
-subscription_id  = "1b294764-b0b2-4fec-accb-edaffa2cebcb"
-tenant_id        = "4b716769-2338-4ad1-8da5-c72afd8361d9"
+subscription_id  = "<removed_mine>"
+tenant_id        = "<removed_mine>"
 environment      = "dev"
 project_name     = "terminus"
 vnet_name        = "vnet"
@@ -31,7 +31,10 @@ subnets = {
     nat_gateway = true
   }
 }
-log_analytics_workspace_name    = "log"
-log_analytics_retention_in_days = 30
-log_analytics_sku               = "PerGB2018"
+log_analytics_workspace_name                     = "log"
+log_analytics_retention_in_days                  = 30
+log_analytics_sku                                = "PerGB2018"
+container_registry_sku                           = "Premium"
+container_registry_admin_enabled                 = false
+container_registry_public_network_access_enabled = false
 

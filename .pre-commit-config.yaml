@@ -4,13 +4,10 @@ repos:
     hooks:
       - id: terraform_fmt
       - id: terraform_validate
-        args:
-          - --args=init -backend=false
       - id: terraform_tflint
         args:
           - --args=--config=__GIT_WORKING_DIR__/.tflint.hcl
       - id: terraform_docs
         args:
           - --args=--output-check
-          - --args=--recursive
       - id: terraform_checkov

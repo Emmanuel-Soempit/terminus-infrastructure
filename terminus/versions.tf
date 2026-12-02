@@ -10,7 +10,7 @@ terraform {
 
   backend "azurerm" {
     resource_group_name  = "rg-terminus-tfstate"
-    storage_account_name = "stterminustfstate1b2947"
+    storage_account_name = "stterminustfstate1b29474"
     container_name       = "tfstate"
     key                  = "terminus.tfstate"
     use_azuread_auth     = true
